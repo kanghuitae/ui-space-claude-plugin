@@ -1,0 +1,30 @@
+{
+  "name": "ui-space",
+  "displayName": "UI Space",
+  "version": "1.0.0",
+  "description": "Use your saved UI Space design tokens, components, assets, and source files when building interfaces.",
+  "author": {
+    "name": "UI Space (kanghuitae)"
+  },
+  "repository": "https://github.com/kanghuitae/ui-space-claude-plugin",
+  "supportUrl": "https://github.com/kanghuitae/ui-space-claude-plugin/issues",
+  "homepage": "https://ui-studio-web-staging.up.railway.app/claude/",
+  "documentationUrl": "https://ui-studio-web-staging.up.railway.app/claude/",
+  "privacyPolicyUrl": "https://ui-studio-web-staging.up.railway.app/claude/privacy.html",
+  "icon": "./assets/icon.png",
+  "keywords": [
+    "ui-space",
+    "design-system",
+    "design-tokens",
+    "components"
+  ],
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "UI Space API key",
+      "description": "Enter a read-only API key from the UI Space project you want Claude to use. The key selects that project.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

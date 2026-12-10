@@ -1,0 +1,12 @@
+{
+  "name": "ui-space",
+  "owner": {
+    "name": "UI Space (kanghuitae)"
+  },
+  "plugins": [
+    {
+      "name": "ui-space",
+      "source": "./"
+    }
+  ]
+}

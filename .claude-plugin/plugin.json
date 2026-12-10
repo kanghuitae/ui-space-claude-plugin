@@ -1,8 +1,8 @@
 {
   "name": "ui-space",
   "displayName": "UI Space",
-  "version": "1.1.0",
-  "description": "Connect your UI Space account and choose accessible projects to reuse saved design tokens, components, assets, and source files.",
+  "version": "1.2.0",
+  "description": "Sign in to UI Space and choose accessible projects to reuse saved design tokens, components, assets, and source files. No API key required.",
   "author": {
     "name": "UI Space (kanghuitae)"
   },
@@ -17,14 +17,5 @@
     "design-system",
     "design-tokens",
     "components"
-  ],
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "UI Space account API key",
-      "description": "Enter your read-only account API key from UI Space account settings. Claude can list and read projects your account can currently access; choose a project for each task.",
-      "required": true,
-      "sensitive": true
-    }
-  }
+  ]
 }

@@ -2,10 +2,7 @@
   "mcpServers": {
     "ui-space": {
       "type": "http",
-      "url": "https://ui-studio-web-staging.up.railway.app/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://ui-studio-web-staging.up.railway.app/mcp"
     }
   }
 }

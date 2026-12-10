@@ -1,18 +1,17 @@
 # UI Space for Claude
 
-UI Space connects Claude to your account's saved design systems. Claude can list
-projects you can access, choose the project for a task, and read
-design tokens, light and dark CSS variables, component source and usage guides,
-image assets, and project files. The included skills help Claude apply those
-materials when implementing an interface in a project you are working on.
+Sign in to UI Space to connect your account's saved design systems to Claude.
+No API key is required. Claude opens UI Space's login and permission screen;
+after you approve read-only access, it can list accessible projects and read
+the project you choose. The included skills help apply saved design tokens,
+light and dark CSS variables, component source and usage guides, image assets,
+and project files when implementing your interface.
 
-The connection is read-only. It does not create, edit, delete, or publish content
-in UI Space. One account API key works across your accessible workspaces and
-projects. Claude discovers project IDs with `list_projects` and passes the
-chosen `projectId` on each project-specific request. Unsaved edits in the UI Space application
-are not returned until you save them.
+This connection does not create, edit, delete, or publish content in UI Space.
+Choose a project for each task. Unsaved edits are not returned until you save
+them in UI Space.
 
-**Version:** 1.1.0 · **Publisher:** UI Space (kanghuitae)
+**Version:** 1.2.0 · **Publisher:** UI Space (kanghuitae)
 
 ## Claude Code 설치
 
@@ -30,44 +29,32 @@ Claude Code 대화 안에서는 다음 명령을 사용할 수 있습니다.
 /plugin install ui-space@ui-space
 ```
 
-1. [UI Space](https://ui-studio-web-staging.up.railway.app)에 본인 계정으로 로그인합니다.
-2. **계정 메뉴 → 설정 → 계정 API 키**에서 읽기 전용 키를 만듭니다. 본인의 키는 워크스페이스 역할과 관계없이 관리할 수 있습니다.
-3. Claude Code가 표시하는 **UI Space account API key** 보안 입력란에 키를 입력합니다. 설정 창을 다시 열려면 `/plugin configure ui-space@ui-space`를 사용합니다.
-4. 새 세션을 시작하거나 `/reload-plugins`로 플러그인을 다시 읽고, 아래와 같이 요청합니다.
+1. 새 세션을 시작하거나 `/reload-plugins`로 플러그인을 불러옵니다.
+2. `/mcp`를 실행하고 UI Space 서버를 선택해 로그인합니다.
+3. 브라우저에서 기존 UI Space 계정으로 로그인하고, 계정과 읽기 권한을 확인한 뒤 **연결 허용**을 누릅니다. 이미 로그인했다면 승인 화면으로 이어집니다.
+4. Claude로 돌아와 사용할 프로젝트를 선택합니다.
 
 > UI Space에서 접근 가능한 프로젝트를 보여줘. 내가 선택한 프로젝트의 토큰과 컴포넌트로 로그인 화면을 구현해줘.
 
-직접 실행할 수 있는 스킬은 `/ui-space:apply-design-tokens`와
-`/ui-space:use-components`입니다. 키를 대화창, 소스 코드, 커밋, 설치 명령에
-붙여 넣지 마세요. 다른 프로젝트를 사용할 때는 같은 키로 프로젝트를 다시
-선택합니다. 여러 프로젝트가 있는데 대상이 불명확하면 Claude가 선택을 요청합니다.
+스킬은 `/ui-space:apply-design-tokens`와 `/ui-space:use-components`입니다.
+프로젝트를 바꿀 때 다시 로그인할 필요는 없습니다. 대상이 불분명하고 여러
+프로젝트가 있으면 Claude가 어떤 프로젝트를 사용할지 물어봅니다.
 
 ## Claude 앱 · Cowork 연결
 
-Claude 앱과 Cowork는 Claude Code의 플러그인 API 키 입력을 자동으로 공유하지
-않습니다. **Customize → Connectors → Add custom connector**에서 다음과 같이
-같은 서버를 직접 연결합니다.
+Claude의 **Customize → Connectors → Add custom connector**에서 연결합니다.
 
-- 이름: **UI Space**
-- 서버 URL: `https://ui-studio-web-staging.up.railway.app/mcp`
-- 인증: **API key**
-- Send as: **Authorization: Bearer**
-- 값: 본인의 계정 API 키만 입력합니다.
+| 설정 | 값 |
+| --- | --- |
+| 이름 | UI Space |
+| 서버 URL | `https://ui-studio-web-staging.up.railway.app/mcp` |
+| 인증 | OAuth 로그인 / 지금 로그인 |
 
-API key 선택지가 없는 설정 화면에서는 **No sign-in / 로그인 없음**을 선택한 뒤
-**Request headers**에서 `Authorization`을 추가하고 값에 `Bearer `와 API 키를
-함께 입력합니다. 이 입력 방식에서는 `Bearer `를 자동으로 붙여주지 않습니다.
-두 인증 설정 방식을 동시에 적용할 필요는 없습니다.
-
-계정 키는 본인의 현재 접근 권한을 따릅니다. Team 또는 Enterprise에서 조직 공용
-커넥터에 넣으면 그 연결을 사용하는 구성원도 키 소유자가 접근하는 프로젝트를
-조회할 수 있습니다. 개인 연결에 사용하고, 공용 연결에는 공유 범위를 확인한
-계정의 키를 사용하세요. 연결 후에는 먼저 접근 가능한 프로젝트 목록을 요청합니다.
-
-이 ZIP의 `userConfig` API 키 입력과 자동 MCP 헤더 설정은 **Claude Code용**입니다.
-Cowork는 기본값이 없는 플러그인 설정값을 입력받지 않으므로 위 수동 커넥터
-연결이 필요합니다. 플러그인 ZIP을 Claude 앱에 업로드해 스킬을 사용하는 경우에도
-서버 인증은 수동으로 설정해야 합니다.
+서버 주소를 입력한 뒤 연결하면 UI Space 로그인·승인 화면이 열립니다.
+기존 UI Space 계정으로 로그인하고 읽기 권한을 승인한 뒤 Claude로 돌아옵니다.
+클라이언트 ID, 클라이언트 시크릿 또는 요청 헤더를 직접 입력할 필요가 없습니다.
+Claude에서 연결을 켜고 먼저 접근 가능한 프로젝트 목록을 요청하세요.
+계정별 승인으로 연결되므로 각 사용자는 자신이 접근할 수 있는 프로젝트를 읽습니다.
 
 ## Available tools
 
@@ -85,79 +72,74 @@ Cowork는 기본값이 없는 플러그인 설정값을 입력받지 않으므�
 | `get_file` | One project file's content |
 
 Start with `list_projects`, then pass a returned `id` as `projectId` to the
-other nine tools. Account keys require an explicit project; the server never
-silently selects the first project. Use the input fields advertised by each
-tool and follow pagination. Access is checked against current workspace
-membership on each request, including viewer access. Removing membership
-blocks that workspace's projects on the next request.
-
-Existing project-only keys remain valid for their original project. They are
-not converted into account keys or given broader permissions. Their tools
-still accept an omitted `projectId`; a different project ID is refused. New
-project-only keys are no longer issued. Create an account key in account
-settings to use the multi-project workflow.
+other nine tools. The account connection requires an explicit project; the
+server never silently selects one. Follow each tool's input schema and
+pagination. Current workspace membership and connection validity are checked
+on every request. Removing membership blocks that workspace's projects on the
+next request. Account access can expand when you join another workspace.
 
 The plugin does not expose member management, invitations, comments, version
-restoration, or a write API. Claude can still edit a local application when you
-ask it to; those edits use Claude's other tools and do not update UI Space.
+restoration, or a write API. Claude can still edit your local application when
+you ask; those changes use Claude's other tools and do not update UI Space.
 
-## Privacy and data flow
+## Connection and privacy
 
-The distributed plugin contains Markdown instructions, JSON configuration,
-and the UI Space icon.
-It contains no executable program, installation hook, telemetry code, or API
-key. It does not scan your filesystem or upload a local repository by itself.
+The plugin contains Markdown instructions, JSON configuration, and the UI Space
+icon. It contains no executable program, installation hook, telemetry code,
+password, or token. It does not scan your filesystem or upload a repository.
 
-For each tool call, Claude sends the tool arguments and the configured bearer
-credential over HTTPS to the UI Space server shown above. UI Space checks the
-key and the account's current project access, reads the requested saved data, and
-returns it to Claude. Retrieved project content therefore enters your Claude
-session and is handled under your Claude account's settings and terms. The
-plugin does not introduce a separate analytics destination or data store.
+Login uses OAuth authorization code flow with PKCE. Your password is entered
+only on UI Space's login page. Claude receives an access token for this MCP
+server, not your UI Space password or browser session. Each approval is a
+separate connection that you can revoke in **계정 메뉴 → 설정 → 연결된 앱**.
 
-The account API key remains valid until revoked in **설정 → 계정 API 키** or
-the owning account is deleted. Removing workspace membership removes access
-to its projects without requiring key rotation. UI Space stores the key's hash
-rather than its plaintext value and shows the original only when created.
-Existing project-only keys can still be revoked by workspace administrators
-in the project's **내보내기 · API** screen. The plugin
-does not add a separate retention policy for your project records or Claude
-conversations; managing those records remains with the respective applications.
+Access tokens last up to one hour. Claude can refresh them automatically within
+the connection's 30-day lifetime; refreshing rotates the refresh token. After
+the connection expires or is revoked, sign in and approve again. UI Space stores
+only hashes of issued authorization codes and tokens, together with the client,
+account, permission, expiry, and revocation records needed to manage access.
 
-Never put credentials in URLs or upload them with the plugin. If a key was
-exposed, revoke it in UI Space and configure a replacement through the secure
-input. The downloadable files are generic and contain no project data.
+For a tool call, Claude sends its token and arguments over HTTPS to UI Space.
+UI Space checks the connection and current membership, then returns the
+requested saved data. Returned project content enters your Claude session and
+is handled under your Claude account's settings and terms. The plugin adds no
+separate analytics destination. Revocation stops future calls; it does not
+delete content already sent to Claude.
 
-Read the [plugin privacy information](https://ui-studio-web-staging.up.railway.app/claude/privacy.html)
-and [installation guide](https://ui-studio-web-staging.up.railway.app/claude/) for
-the published connection details.
+Read the [connection data information](https://ui-studio-web-staging.up.railway.app/claude/privacy.html)
+and [installation guide](https://ui-studio-web-staging.up.railway.app/claude/).
 
-## Update, remove, and troubleshoot
-
-Update an installed copy:
+## Update and remove
 
 ```sh
+claude plugin marketplace update ui-space
 claude plugin update ui-space@ui-space
 ```
 
-Remove it:
+Version 1.2.0 removes the API-key field and static Authorization header. Reload
+the plugin and authenticate through `/mcp`. If you manually configured a custom
+connector with an Authorization header, remove that header and reconnect using
+OAuth. A manually supplied bearer header prevents Claude Code from starting
+OAuth when that credential fails.
 
-```sh
-claude plugin uninstall ui-space@ui-space
-```
+Uninstall with `claude plugin uninstall ui-space@ui-space`. Revoke its UI Space
+connection separately in **설정 → 연결된 앱** when access should end.
 
-Uninstalling does not revoke your UI Space API key. Revoke the key separately
-when it should no longer grant access. When changing a Claude app connector's
-credential, remove and re-add that connector with the replacement key if its
-settings do not support editing authentication.
+Existing account API keys remain available for manual integrations and the
+REST export API. Existing project-only keys keep their original project scope;
+they are not converted to account access. Manage account keys in account
+settings and revoke project-only keys from the project's export screen.
+Previously issued keys are not revoked by updating the plugin.
 
-- **Unauthorized / API key error:** check that the account key has not been revoked. Use the secure configuration screen to replace it.
-- **Project required / inaccessible:** call `list_projects`, choose the intended project, and pass its returned `id` as `projectId`. If it is missing, check your UI Space membership; another project's key does not grant access.
-- **No components:** a new UI Space project can have an empty component library. Create and save components in UI Space before requesting them from Claude.
-- **Old values:** save the UI Space project, then call the tools again.
-- **Archive source or configuration unsupported:** update Claude Code. Do not work around the error by hardcoding a key in the downloaded files.
-- **Network error:** verify that the published UI Space application is reachable and that your organization's network permits its HTTPS host.
+## Troubleshooting
 
-This is a directly distributed UI Space plugin. Distribution from this URL does
-not mean it has been listed, reviewed, or endorsed by Anthropic. Use is governed
-by the included [limited-use license](LICENSE).
+- **Sign-in required:** open `/mcp` in Claude Code and authenticate the UI Space server, or reconnect in the Claude app's connector settings.
+- **Approval expired:** start the connection again from Claude. Use the same browser from login through approval.
+- **OAuth does not start:** remove a manually configured Authorization header and reconnect. Update Claude Code if needed.
+- **Project required / inaccessible:** call `list_projects`, choose the project, and pass its returned `id` as `projectId`. Check your UI Space membership if it is missing.
+- **No components / old values:** create and save the content in UI Space, then read it again.
+- **Network error:** verify that the published UI Space application is reachable and your network permits its HTTPS host.
+
+This is a directly distributed UI Space plugin. This distribution does not mean
+it has been listed, reviewed, or endorsed by Anthropic. Use is governed by the
+included [limited-use license](LICENSE).

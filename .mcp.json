@@ -2,7 +2,7 @@
   "mcpServers": {
     "ui-space": {
       "type": "http",
-      "url": "https://ui-studio-web-staging.up.railway.app/mcp"
+      "url": "https://ui-space.up.railway.app/mcp"
     }
   }
 }

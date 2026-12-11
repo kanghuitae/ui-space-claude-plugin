@@ -11,21 +11,21 @@ This connection does not create, edit, delete, or publish content in UI Space.
 Choose a project for each task. Unsaved edits are not returned until you save
 them in UI Space.
 
-**Version:** 1.2.0 · **Publisher:** UI Space (kanghuitae)
+**Version:** 1.2.1 · **Publisher:** UI Space (kanghuitae)
 
 ## Claude Code 설치
 
 최신 Claude Code에서 다음 두 명령을 실행합니다.
 
 ```sh
-claude plugin marketplace add https://ui-studio-web-staging.up.railway.app/plugins/marketplace.json
+claude plugin marketplace add https://ui-space.up.railway.app/plugins/marketplace.json
 claude plugin install ui-space@ui-space
 ```
 
 Claude Code 대화 안에서는 다음 명령을 사용할 수 있습니다.
 
 ```text
-/plugin marketplace add https://ui-studio-web-staging.up.railway.app/plugins/marketplace.json
+/plugin marketplace add https://ui-space.up.railway.app/plugins/marketplace.json
 /plugin install ui-space@ui-space
 ```
 
@@ -47,7 +47,7 @@ Claude의 **Customize → Connectors → Add custom connector**에서 연결합�
 | 설정 | 값 |
 | --- | --- |
 | 이름 | UI Space |
-| 서버 URL | `https://ui-studio-web-staging.up.railway.app/mcp` |
+| 서버 URL | `https://ui-space.up.railway.app/mcp` |
 | 인증 | OAuth 로그인 / 지금 로그인 |
 
 서버 주소를 입력한 뒤 연결하면 UI Space 로그인·승인 화면이 열립니다.
@@ -106,10 +106,21 @@ is handled under your Claude account's settings and terms. The plugin adds no
 separate analytics destination. Revocation stops future calls; it does not
 delete content already sent to Claude.
 
-Read the [connection data information](https://ui-studio-web-staging.up.railway.app/claude/privacy.html)
-and [installation guide](https://ui-studio-web-staging.up.railway.app/claude/).
+Read the [connection data information](https://ui-space.up.railway.app/claude/privacy.html)
+and [installation guide](https://ui-space.up.railway.app/claude/).
 
 ## Update and remove
+
+Version 1.2.1 moves the connection to `https://ui-space.up.railway.app`.
+If your marketplace still uses the previous address, open `/plugin` →
+**Marketplaces**, select `ui-space`, and remove that registration after reviewing
+the plugins shown in the confirmation. Then run the installation commands above
+to register the new address and reinstall UI Space. For a custom connector,
+replace its server URL with `https://ui-space.up.railway.app/mcp`, or add a new
+connector with that URL. Sign in and approve the connection again; authorization
+for the previous server address does not transfer to the new one.
+
+Once your marketplace uses the new address, update with:
 
 ```sh
 claude plugin marketplace update ui-space

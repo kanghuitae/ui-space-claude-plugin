@@ -11,23 +11,12 @@ This connection does not create, edit, delete, or publish content in UI Space.
 Choose a project for each task. Unsaved edits are not returned until you save
 them in UI Space.
 
-**Version:** 1.2.1 · **Publisher:** UI Space (kanghuitae)
+**Version:** 1.2.2 · **Publisher:** UI Space (kanghuitae)
 
-## Claude Code 설치
+## Claude Code 연결
 
-최신 Claude Code에서 다음 두 명령을 실행합니다.
-
-```sh
-claude plugin marketplace add https://ui-space.up.railway.app/plugins/marketplace.json
-claude plugin install ui-space@ui-space
-```
-
-Claude Code 대화 안에서는 다음 명령을 사용할 수 있습니다.
-
-```text
-/plugin marketplace add https://ui-space.up.railway.app/plugins/marketplace.json
-/plugin install ui-space@ui-space
-```
+플러그인 추가와 업데이트 방법은 [UI Space 배포 안내](https://ui-space.up.railway.app/claude/)에서 확인할 수 있습니다.
+Claude Code에 UI Space를 추가했다면 다음 순서로 계정을 연결합니다.
 
 1. 새 세션을 시작하거나 `/reload-plugins`로 플러그인을 불러옵니다.
 2. `/mcp`를 실행하고 UI Space 서버를 선택해 로그인합니다.
@@ -85,7 +74,7 @@ you ask; those changes use Claude's other tools and do not update UI Space.
 ## Connection and privacy
 
 The plugin contains Markdown instructions, JSON configuration, and the UI Space
-icon. It contains no executable program, installation hook, telemetry code,
+icon. It contains no executable program, telemetry code,
 password, or token. It does not scan your filesystem or upload a repository.
 
 Login uses OAuth authorization code flow with PKCE. Your password is entered
@@ -106,35 +95,26 @@ is handled under your Claude account's settings and terms. The plugin adds no
 separate analytics destination. Revocation stops future calls; it does not
 delete content already sent to Claude.
 
-Read the [connection data information](https://ui-space.up.railway.app/claude/privacy.html)
-and [installation guide](https://ui-space.up.railway.app/claude/).
+Read the [connection data information](https://ui-space.up.railway.app/claude/privacy.html).
 
 ## Update and remove
 
-Version 1.2.1 moves the connection to `https://ui-space.up.railway.app`.
-If your marketplace still uses the previous address, open `/plugin` →
-**Marketplaces**, select `ui-space`, and remove that registration after reviewing
-the plugins shown in the confirmation. Then run the installation commands above
-to register the new address and reinstall UI Space. For a custom connector,
-replace its server URL with `https://ui-space.up.railway.app/mcp`, or add a new
-connector with that URL. Sign in and approve the connection again; authorization
-for the previous server address does not transfer to the new one.
+Version 1.2.1 moved the connection to `https://ui-space.up.railway.app`.
+The current plugin and custom connectors use
+`https://ui-space.up.railway.app/mcp`. If your connection still uses the previous
+address, use the current plugin or change your custom connector's server URL.
+Sign in and approve the connection again; authorization for the previous server
+address does not transfer to the new one.
 
-Once your marketplace uses the new address, update with:
-
-```sh
-claude plugin marketplace update ui-space
-claude plugin update ui-space@ui-space
-```
-
-Version 1.2.0 removes the API-key field and static Authorization header. Reload
+Version 1.2.0 removed the API-key field and static Authorization header. Reload
 the plugin and authenticate through `/mcp`. If you manually configured a custom
 connector with an Authorization header, remove that header and reconnect using
 OAuth. A manually supplied bearer header prevents Claude Code from starting
 OAuth when that credential fails.
 
-Uninstall with `claude plugin uninstall ui-space@ui-space`. Revoke its UI Space
-connection separately in **설정 → 연결된 앱** when access should end.
+Remove or disable UI Space in Claude's plugin or connector settings. Revoke its
+UI Space connection separately in **계정 메뉴 → 설정 → 연결된 앱** when access
+should end. Removing the plugin or signing out does not revoke that connection.
 
 Existing account API keys remain available for manual integrations and the
 REST export API. Existing project-only keys keep their original project scope;
@@ -153,4 +133,5 @@ Previously issued keys are not revoked by updating the plugin.
 
 This is a directly distributed UI Space plugin. This distribution does not mean
 it has been listed, reviewed, or endorsed by Anthropic. Use is governed by the
-included [limited-use license](LICENSE).
+limited-use terms included with this distribution. The plugin is proprietary
+software, not open-source software.
